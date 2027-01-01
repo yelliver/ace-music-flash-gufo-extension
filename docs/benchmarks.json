@@ -1,0 +1,194 @@
+{
+  "schema": "gufo-benchmarks/2",
+  "model": {
+    "id": "ace_music_flash",
+    "name": "ACE Music V1 Flash",
+    "short": "ACE Music Flash",
+    "category": "music",
+    "class": "studio",
+    "summary": "ACE Music V1 Flash song generation (looped Qwen3.5 2B language model, delta-rule DiT, FP32 waveform decoder) from a description and lyrics: stage times of one fixed song, loading and peak memory on gfx1151.",
+    "format": "BF16 safetensors",
+    "variants": {
+      "default": {
+        "label": "BF16"
+      }
+    }
+  },
+  "hosts": {
+    "61bd6783d240a040fdf1d9d018ef0e4b48a0a53f735480bc2738ebc65a3f1578": {
+      "cppStandard": "C++20",
+      "cpuArchitecture": "x86_64",
+      "cpuLogicalCores": 32,
+      "cpuModel": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+      "cpuPhysicalCores": 16,
+      "cxxCompiler": "Clang 24.0.0",
+      "gpuArchitecture": "gfx1151",
+      "gpuComputeUnits": 20,
+      "gpuDriver": "AMD display driver",
+      "gpuName": "AMD Radeon(TM) 8060S Graphics",
+      "gpuPciId": "unavailable",
+      "kernelRelease": "10.0.26300",
+      "memoryTotalBytes": 34014564352,
+      "memoryType": "LPDDR5X (Unified)",
+      "rocmVersion": "10.1.0",
+      "schemaVersion": "1.0.0",
+      "platform": "Strix Halo"
+    }
+  },
+  "engines": {
+    "gufo": {
+      "name": "Gufo",
+      "role": "subject"
+    }
+  },
+  "runs": {
+    "gufo-2027-01-01-dd0bb9f-song": {
+      "engine": "gufo",
+      "version": "39d102f590caa6fb9a6d5a15fbdf1371c3deb654",
+      "dirty": false,
+      "build": "windows-release",
+      "date": "2027-01-01",
+      "host": "61bd6783d240a040fdf1d9d018ef0e4b48a0a53f735480bc2738ebc65a3f1578",
+      "command": [
+        "gufo",
+        "serve",
+        "audio-generation",
+        "--model",
+        "ace-music-v1-flash",
+        "--port",
+        "8127"
+      ],
+      "extension": {
+        "name": "ace_music_flash",
+        "version": "0.1.0",
+        "revision": "dd0bb9f8116abe3261cce2d9afd0149e0dbf8712"
+      },
+      "notes": [
+        "one song: POST /v1/audio/music with an English description, four lines of Vietnamese lyrics, language vi, duration 30 and seed 7; the song is 750 music tokens at 25 tokens per second, 30.00 s of audio",
+        "one song: median of 3 requests on one server after 1 discarded warm-up; wall is the client's time to the finished job, polled every 100 ms; the stage times (semantic_s, acoustic_s, audio_decode_s) are the job's telemetry (language_model_ms, acoustic_ms, decode_ms); the server's own time (total_ms) is 49.43 s median",
+        "one song: every request returned the same audio bytes (SHA-256 3D69ACFAAAD998FC49D0C041C9CA5807C1684A2DFCA7E2D0448E466EA78A53C9)",
+        "loading: median of 3 cold starts; readiness = HTTP 200 on /ready; the page cache was not dropped between starts",
+        "memory: the server's own device-global hipMemGetInfo at the end of every request (device_used_mib in the telemetry), 12501 MiB in all four requests and 10539 MiB at the load; an outside process's hipMemGetInfo does not see the server's allocations on Windows, and the host RSS reports 0 (rss_mib=0), so the device number is the footprint: unified memory, the weights are copied to the device",
+        "need: the extension announces its memory need at the load: 9362 MiB of weights, 994 MiB of buffers and 3044 MiB for a default request, taken to be a 240 s song (computed, not measured); the announced ready 10356 MiB is 1.7% below the measured 10539 MiB, whose rest is the HIP context"
+      ]
+    }
+  },
+  "suites": [
+    {
+      "id": "single-request",
+      "title": "One fixed song",
+      "fixed": {},
+      "axes": [
+        "workload"
+      ],
+      "metrics": [
+        "wall_s",
+        "semantic_s",
+        "acoustic_s",
+        "audio_decode_s",
+        "rtf",
+        "realtime_speed_x"
+      ],
+      "results": [
+        {
+          "engine": "gufo",
+          "params": {
+            "workload": "seed 7, 30 s of audio, 750 music tokens"
+          },
+          "status": "measured",
+          "metrics": {
+            "wall_s": {
+              "value": 49.52,
+              "sd": 0.04,
+              "n": 3,
+              "digits": 2
+            },
+            "semantic_s": {
+              "value": 31.19,
+              "sd": 0.1,
+              "n": 3,
+              "digits": 2
+            },
+            "acoustic_s": {
+              "value": 9.38,
+              "sd": 0.01,
+              "n": 3,
+              "digits": 2
+            },
+            "audio_decode_s": {
+              "value": 8.86,
+              "sd": 0.06,
+              "n": 3,
+              "digits": 2
+            },
+            "rtf": {
+              "value": 1.651,
+              "n": 3
+            },
+            "realtime_speed_x": {
+              "value": 0.606,
+              "n": 3
+            }
+          },
+          "run": "gufo-2027-01-01-dd0bb9f-song"
+        }
+      ]
+    },
+    {
+      "id": "loading",
+      "title": "Loading time",
+      "fixed": {},
+      "axes": [
+        "model_variant"
+      ],
+      "metrics": [
+        "load_ready_s"
+      ],
+      "results": [
+        {
+          "engine": "gufo",
+          "params": {
+            "model_variant": "default"
+          },
+          "status": "measured",
+          "metrics": {
+            "load_ready_s": {
+              "value": 9.39,
+              "sd": 0.32,
+              "n": 3,
+              "digits": 2
+            }
+          },
+          "run": "gufo-2027-01-01-dd0bb9f-song"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Memory occupation",
+      "fixed": {},
+      "axes": [
+        "workload"
+      ],
+      "metrics": [
+        "peak_resident_bytes"
+      ],
+      "results": [
+        {
+          "engine": "gufo",
+          "params": {
+            "workload": "seed 7, 30 s of audio, 750 music tokens"
+          },
+          "status": "measured",
+          "metrics": {
+            "peak_resident_bytes": {
+              "value": 13108248576,
+              "n": 3
+            }
+          },
+          "run": "gufo-2027-01-01-dd0bb9f-song"
+        }
+      ]
+    }
+  ]
+}
