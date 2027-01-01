@@ -58,12 +58,12 @@ A 30 s song on Strix Halo (Radeon 8060S), the median of three runs:
 
 | Stage | Time |
 | --- | ---: |
-| Language model | 31.2 s |
-| Acoustic model | 9.4 s |
-| Audio decoder | 8.9 s |
-| **Total** | **49.5 s** |
+| Language model | 31.3 s |
+| Acoustic model | 9.2 s |
+| Audio decoder | 9.0 s |
+| **Total** | **49.6 s** |
 
-That is about 1.7 times the song's length. Loading the model takes 9.4 s. See
+That is about 1.7 times the song's length. Loading the model takes 11.6 s. See
 [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the method and memory use.
 
 ## Accuracy

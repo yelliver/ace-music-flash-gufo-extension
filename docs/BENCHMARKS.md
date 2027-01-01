@@ -13,12 +13,12 @@ makes 750 music tokens, or 30 s of audio.
 
 | Stage | Median of three |
 | --- | ---: |
-| Language model | 31.19 s |
-| Acoustic model | 9.38 s |
-| Audio decoder | 8.86 s |
-| **Total** | **49.52 s** |
+| Language model | 31.32 s |
+| Acoustic model | 9.22 s |
+| Audio decoder | 9.00 s |
+| **Total** | **49.59 s** |
 
-The total is 1.65 times the song's length, with a standard deviation of 0.04 s.
+The total is 1.65 times the song's length, with a standard deviation of 0.09 s.
 It is the client's time until the job is finished, polled every 100 ms, after
 one discarded warm-up request. The stage times come from the job's telemetry.
 All requests returned identical audio.
@@ -27,7 +27,7 @@ All requests returned identical audio.
 
 | Measurement | Result |
 | --- | ---: |
-| Loading, median of three starts | 9.39 s |
+| Loading, median of three starts | 11.61 s |
 | GPU memory after loading | 10,539 MiB |
 | GPU memory after the song | 12,501 MiB |
 
