@@ -134,6 +134,8 @@ void Renderer::Prepare(std::span<const std::int32_t> prompt_ids,
   // One row each for the absent voice reference and the time.
   const std::size_t rows = prompt_rows_ + lyric_rows_ + 2 + padded_;
   if (rows > capacity_) {
+    // An allocation may throw; the next song must not trust a partial cache.
+    capacity_ = 0;
     states_.clear();
     for (std::size_t layer = 0; layer < kTowerLayers; ++layer)
       states_.emplace_back(ops_, IsLinearLayer(layer), rows);

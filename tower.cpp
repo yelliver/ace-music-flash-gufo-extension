@@ -107,6 +107,8 @@ Tower::Tower(Ops& ops, const Checkpoint& checkpoint, const std::string& prefix,
 void Tower::Reserve(std::size_t rows) {
   if (rows <= rows_)
     return;
+  // An allocation may throw after another buffer has been freed.
+  rows_ = 0;
   normalized_.Reserve(ops_, rows * hidden_);
   mixed_.Reserve(ops_, rows * hidden_);
   reversed_.Reserve(ops_, rows * std::max(hidden_, kLinearWidth));
