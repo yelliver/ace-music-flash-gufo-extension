@@ -21,9 +21,10 @@ The layer formulas follow Hugging Face Transformers
 
 ## gufo
 
-The 12-bit weight format (`packed.hpp` and the packed kernels in
-`hip/kernels.hip`) and the choice of hipBLASLt plans (`hip/planned_gemm.cpp`)
-follow gufo (https://github.com/gufo-org/gufo):
+The word splitter in `tokenizer.cpp` is adapted from the YuE2 tokenizer of
+gufo (https://github.com/gufo-org/gufo). The 12-bit weight format (`packed.hpp`
+and the packed kernels in `hip/kernels.hip`) and the choice of hipBLASLt plans
+(`hip/planned_gemm.cpp`) follow gufo:
 
     MIT License
 

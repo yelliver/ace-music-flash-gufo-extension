@@ -47,6 +47,7 @@
     "ace_music_flash_gemm_bench": {"requires": ["hip", "testing"], "role": "test"},
     "ace_music_flash_oracle_test": {"requires": ["hip", "testing"], "role": "test"}
   },
+  "packages": [{"nix": "icu", "windows": "icu"}],
   "licenses": ["LICENSE", "THIRD_PARTY_NOTICES.md"],
   "production_paths": {
     "include": ["**/*.cpp", "**/*.hpp", "**/*.hip", "extension.*", "models.lock.json"],

@@ -18,7 +18,7 @@ gufo_extension_target(
     tower.cpp
   LINK_LIBRARIES
     gufo_ext_runtime
-    gufo::qwen_family
+    ICU::uc
 )
 
 if(TARGET gufo_ace_music_flash)
@@ -52,7 +52,7 @@ endif()
 # gufo_ext_runtime only declares the public services; the test executables
 # link the implementations themselves, the way the link contracts intend.
 set(_ace_music_flash_test_libs
-  gufo_ace_music_flash gufo_ext_runtime gufo_ext_core gufo::qwen_family)
+  gufo_ace_music_flash gufo_ext_runtime gufo_ext_core)
 
 # Needs no model files.
 gufo_extension_target(

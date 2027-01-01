@@ -22,10 +22,10 @@ find_package(Threads REQUIRED)
 find_package(ICU REQUIRED COMPONENTS uc)
 find_program(CARGO cargo REQUIRED)
 
-# gufo reads JSON, safetensors and tokenizer.json in Rust.
+# gufo reads JSON and safetensors in Rust.
 configure_file(rust/Cargo.toml.in rust/Cargo.toml @ONLY)
 file(WRITE "${CMAKE_BINARY_DIR}/rust/src/lib.rs"
-  "pub use gufo_gguf; pub use gufo_json; pub use gufo_safetensors; pub use gufo_tokenizer_json;\n")
+  "pub use gufo_gguf; pub use gufo_json; pub use gufo_safetensors;\n")
 set(rust_library "${CMAKE_BINARY_DIR}/rust/target/release/libgufo_host_dev.a")
 add_custom_command(OUTPUT "${rust_library}"
   COMMAND "${CARGO}" build --release --quiet
@@ -35,10 +35,8 @@ add_custom_target(rust_formats DEPENDS "${rust_library}")
 
 file(GLOB format_includes "${GUFO_SOURCE_DIR}/src/formats/*/include")
 add_library(gufo_host STATIC
-  "${GUFO_SOURCE_DIR}/src/formats/gguf/cpp/gguf_reader.cpp"
   "${GUFO_SOURCE_DIR}/src/formats/json/cpp/json.cpp"
   "${GUFO_SOURCE_DIR}/src/formats/safetensors/cpp/safetensors.cpp"
-  "${GUFO_SOURCE_DIR}/src/families/qwen/text/tokenizer.cpp"
   "${GUFO_SOURCE_DIR}/src/platform/os/mapped_file.cpp")
 add_dependencies(gufo_host rust_formats)
 if(APPLE)

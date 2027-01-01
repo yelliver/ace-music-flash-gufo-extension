@@ -59,6 +59,10 @@ def record_protocol(args):
         "<think>\nbpm: 76\ncaption: A warm\n  ballad: \"soft\"\nduration: 120\n</think>\n<abc>\nX:1\n",
         "</abc>\n\n<|00000|><|32767|><|im_end|>",
         "naïve café \u1ea1\u0323 日本語 한국어 12345  \n\n\t x",
+        "I'll say it's DON'T we'Re  \r\n \n  x\u00a0y\u3000",
+        "<|0000|> <|im_end <<think> <|00012|><",
+        "[V: Vocal] ^F,2 (3abc z4 | \"Gm7\" d'>e' |]\n",
+        '\u0939\u093f\u0928\u094d\u0926\u0940 \u0e44\u0e17\u0e22 \u05e2\u05d1\u05e8\u05d9\u05ea e\u0323\u0302 \u0301 \U0001f3b5\U0001f3b6!!\n\n\ufb01 \u2167 \u0663',
     ]
     prompts = [
         {"caption": c, "lyrics": l, "user": contract.prepare_user_prompt(c, l),

@@ -27,9 +27,6 @@ tools/windows/vs-env.cmd cmake --preset windows-release -DGUFO_EXTENSION_DIRS=C:
 tools/windows/vs-env.cmd cmake --build --preset windows-release --target gufo
 ```
 
-`gufo extension install` does not work for this extension on Windows yet,
-because it uses gufo's Qwen tokenizer library. Build it into `gufo` as above.
-
 ## Use
 
 ```sh
