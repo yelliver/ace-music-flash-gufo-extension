@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "ace_music_flash",
   "version": "0.1.0",
-  "api_version": ">= 0.3.141",
+  "api_version": ">= 0.3.144",
   "entry": "ace_music_flash_register",
   "registration_target": "gufo_ace_music_flash",
   "depends": [],
