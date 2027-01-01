@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "name": "ace_music_flash",
+  "version": "0.1.0",
+  "api_version": ">= 0.3.141",
+  "entry": "ace_music_flash_register",
+  "registration_target": "gufo_ace_music_flash",
+  "depends": [],
+  "platforms": ["windows"],
+  "providers": [
+    {
+      "id": "ace-music-flash",
+      "capability": "audio_generation",
+      "keys": ["safetensors:ace_music_flash"],
+      "model_ids": ["ace-music-v1-flash"],
+      "target": "gufo_ace_music_flash_hip",
+      "entry": "ace_music_flash_provider_register"
+    }
+  ],
+  "options": [],
+  "models": [
+    {
+      "id": "ace-music-v1-flash",
+      "provider": "ace-music-flash",
+      "license": "other",
+      "description": "ACE Music V1 Flash (https://acemusic.ai): a description and lyrics to a 48 kHz stereo song in 30 languages, BF16 safetensors",
+      "components": [
+        {
+          "role": "weights",
+          "option": "--model",
+          "install": "required",
+          "entry": ".",
+          "source": {
+            "hf": "ACE-Music/ACE-Music-V1-Flash",
+            "revision": "24af681c6be59f85cca8213a898de2e0b854ea04"
+          },
+          "include": ["config.json", "LICENSE", "lm/*", "dit/*", "decoder/*"]
+        }
+      ]
+    }
+  ],
+  "targets": {
+    "gufo_ace_music_flash": {"requires": []},
+    "gufo_ace_music_flash_hip": {"requires": ["hip"]},
+    "ace_music_flash_cpu_test": {"requires": ["testing"], "role": "test"},
+    "ace_music_flash_hip_ops_test": {"requires": ["hip", "testing"], "role": "test"},
+    "ace_music_flash_gemm_bench": {"requires": ["hip", "testing"], "role": "test"},
+    "ace_music_flash_oracle_test": {"requires": ["hip", "testing"], "role": "test"}
+  },
+  "licenses": ["LICENSE", "THIRD_PARTY_NOTICES.md"],
+  "production_paths": {
+    "include": ["**/*.cpp", "**/*.hpp", "**/*.hip", "extension.*", "models.lock.json"],
+    "exclude": ["dev/", "reference/", "tests/"]
+  }
+}

@@ -1,0 +1,9 @@
+build/
+oracle/
+target/
+__pycache__/
+CMakeUserPresets.json
+*.obj
+*.lib
+*.exp
+.DS_Store
