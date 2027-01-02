@@ -13,13 +13,21 @@ This is not the ACE-Step 1.5 model that the `ace_step` extension serves.
 - AMD Strix Halo (gfx1151) with Windows 11. Tested with ROCm 10.1.
 - About 13 GiB of free GPU memory for a 30 s song; longer songs need more.
 - 10.6 GB of disk space for the model files.
-- A gufo source checkout. The extension was written against gufo 0.46.0, whose
-  audio generation API is experimental and may change in any release.
+- gufo 0.46.0 or newer, built from source as its `BUILD-WINDOWS.md` describes.
+  Its audio generation API is experimental and may change in any release.
 
-## Build
+## Install
 
-From the gufo checkout (see its `BUILD-WINDOWS.md`), with the path of this
-repository:
+From the gufo checkout, in the build environment that `vs-env.cmd` sets up:
+
+```powershell
+tools/windows/vs-env.cmd gufo extension install ace_music_flash
+```
+
+Without that environment the install stops while configuring, because it does not
+find the Windows resource compiler (`rc.exe`).
+
+To build the extension into `gufo.exe` instead, use the path of this repository:
 
 ```powershell
 python tools/windows/check_extension_packages.py --extension-dir C:/src/ace-music-flash-gufo-extension
